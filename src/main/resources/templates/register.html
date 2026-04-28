@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>registration</title>
+    <style>
+        *{
+    margin:0;
+    padding:0px;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+textarea {
+    height: 80px;
+}
+
+.form-box input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+.form-box br {
+    display: none;
+}
+
+.form-box input[type="radio"] + label {
+    margin-right: 15px;
+}
+
+.submit-btn {
+    grid-column: span 3; 
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.submit-btn button {
+    width: 350px;
+}
+
+body{
+    background:#081a63;
+    padding:0px;
+     
+}
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.form-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 20px;
+    padding: 30px;
+    
+}
+
+
+.form-box{
+    background:#f2f2f2;
+    padding:20px;
+    border-radius:15px;
+    border:2px solid #f4c430;
+    font-size: px;
+    font-weight: 520;
+    color: #04145f;
+}
+
+
+.submit-btn button{
+    height:70px;
+    width: 350px;;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(180deg,#3a6dff,#1e3caa);
+    border:3px solid #f4c430;
+    border-radius:12px;
+    transition:0.3s;
+    
+    justify-content: center; 
+}
+
+.submit-btn button:hover{
+    transform:scale(1.05);
+    
+}
+
+.top-title{
+font-family: Viga;
+    color: #eeaf10;
+    text-align:center;
+    font-size: 15px;
+    background: linear-gradient(60deg, #04145f 0%, rgb(4 13 55) 100%);
+    padding: 10px 15px;
+    display: block;
+    margin: -5px 0px 0px 0px;
+    font-weight: normal;
+    border-top: 1.5px solid #c7ac20;
+    border-bottom: 1.5px solid #c7ac20;
+    width: 100%;
+    justify-content: center;
+  
+
+}
+.sub-section{
+    background:#e6e6e6;
+    text-align:center;
+    padding:30px 20px;
+    width: 100%;
+}
+
+.sub-section h2{
+    color:#0b2c83;
+    margin-bottom:25px;
+}
+
+.sub-section p{
+    color:#0b2c83;
+    font-weight:500;
+}
+h1{
+    margin-top: 15px;
+}
+
+</style>
+</head>
+<body>
+    <div th:replace="~{common/header::headers}"></div>
+    
+
+    
+    <div class="top-title">
+    <h1>Course Registration at SCOPE INDIA</h1>
+</div>
+<div class="sub-section">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+    <p>
+        One of India's best Training destinations for Software, Networking,
+        DevOps and Cloud Computing courses with 18 years of Industrial experience.
+        Over 1,000 students find their dream careers every year, and we have assisted
+        more than 15,000 students so far.
+    </p>
+</div>
+
+<form th:action="@{/register}" th:object="${student}" method="post">
+    
+    <div class="form-container">
+        <div class="form-box">
+
+   
+     Full Name (required)<br>
+    <input type="text" th:field="*{name}" /><br><br>
+</div>
+  <div class="form-box">
+    Date Of Birth(required)<br>
+    <input type="date" th:field="*{dob}" /><br><br>
+</div>
+ <div class="form-box">
+    gender(required)<br><br>
+    <input type="radio" th:field="*{gender}" value="male" >male<br>
+    <input type="radio" th:field="*{gender}" value="female" >female<br>
+    <input type="radio" th:field="*{gender}" value="others" >others<br>
+
+<br><br>
+
+</div>
+
+   
+   
+    
+ <div class="form-box">
+    Educational Qualification(required)<br>
+    <input type="text" th:field="*{qualification}" /><br><br>
+
+</div>
+     <div class="form-box">
+    Mobile Number(required)<br>
+    <input type="text" th:field="*{mobile}"  />
+</div>
+
+
+      <div class="form-box">
+    Email (required)<br>
+    <input type="email" th:field="*{email}" /><br><br>
+</div>
+
+     <div class="form-box">
+    Guardian's Name <br>
+    <input type="text" th:field="*{guardianName}"  /><br>
+
+</div>
+     <div class="form-box">
+    Guardian's Occupation<br>
+    <input type="text" th:field="*{guardianOccupation}"  /><br><br>
+</div>
+
+     <div class="form-box">
+    Guardian Mobile Number <br>
+    <input type="text" th:field="*{guardianMobile}"  /> <br><br>
+
+</div>
+ <div class="form-box">
+Choose Your Course(required)<br>
+    <select th:field="*{chooseYourCourse}">
+
+    <option value="">Choose Your Course</option>
+        <option value="">PHP Fullstack</option>
+        <option value="">PYTHON Fullstack</option>
+        <option value="">JAVA Fullstack</option>
+        <option value="">MEAN Fullstack</option>
+        <option value="">MERN Fullstack</option>
+    </select>
+        <br><br>
+</div>
+      <div class="form-box">
+        Training Mode(required)<br>
+        <input type="radio" th:field="*{TrainingMode}" value="Online" >Online<br>
+        <input type="radio" th:field="*{TrainingMode}" value="Classroom" >Classroom<br><br>
+
+      </div>
+       <div class="form-box">
+        Scope India Location(required)<br>
+        <input type="radio" th:field="*{ScopeIndiaLocation}" value="Scope India Tvm" >Scope India Tvm<br>
+        <input type="radio" th:field="*{ScopeIndiaLocation}" value="Thampanoor Tvm" >Thampanoor Tvm<br>
+        <input type="radio" th:field="*{ScopeIndiaLocation}" value="Kochi" >Kochi<br>
+        <input type="radio" th:field="*{ScopeIndiaLocation}" value="Nagercoil" >Nagercoil <br>
+        <input type="radio" th:field="*{ScopeIndiaLocation}" value="Online" >Online <br><br>
+
+
+
+</div>
+         <div class="form-box">
+        Preferred Timing(required)<br>
+    <select th:field="*{preferredTiming}">
+        <option value="">Preferred Training Timings </option>
+        <option value="Between 8AM-10AM">Between 8AM-10AM</option>
+        <option value="Between 9AM-11PM">Between 9AM-11PM</option>
+        <option value="Between 1PM-6PM">Between 1PM-6PM</option>
+        <option value="Between 6PM-10PM">Between 6PM-10PM</option>
+    </select>
+        <br><br>
+
+</div>
+         <div class="form-box">
+        Address<br>
+    <textarea th:field="*{address}" ></textarea><br><br>
+
+</div>
+         <div class="form-box">
+        Country
+    <input type="text" th:field="*{country}"  /><br>
+
+</div>
+     <div class="form-box">
+        State
+    <input type="text" th:field="*{state}" /><br>
+</div>
+
+<div class="form-box">
+      city
+    <input type="text" th:field="*{city}"  /><br>
+</div>
+
+    <div class="form-box">
+        pin
+    <input type="text" th:field="*{pin}" /><br><br><br>
+    </div>
+
+<div class="submit-btn">
+<button type="submit">Complete Registration ></button>
+</div>
+</div>
+
+
+</form>
+
+<div th:replace="common/footer :: footer"></div>
+</body>
+</html>

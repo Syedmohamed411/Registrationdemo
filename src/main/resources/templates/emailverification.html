@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Verification</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f1f6b,#162a7a);
+}
+
+.email-box{
+    background:#fff;
+    padding:40px;
+    border-radius:12px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+.email-box h2{
+    color:#0f1f6b;
+    margin-bottom:10px;
+}
+
+.email-box p{
+    color:#555;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.email-box input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ccc;
+    border-radius:8px;
+    margin-bottom:20px;
+    outline:none;
+    transition:0.3s;
+}
+
+.email-box input:focus{
+    border-color:#1e3caa;
+}
+
+
+.send-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#1e3caa;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.send-btn:hover{
+    background:#0f1f6b;
+}
+
+
+.footer-text{
+    margin-top:15px;
+    font-size:13px;
+}
+
+.footer-text a{
+    color:#1e3caa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer-text a:hover{
+    text-decoration:underline;
+}
+</style>
+
+</head>
+<body>
+
+<div class="email-box" >
+
+<h2>Verify Your Email</h2>
+<p>Enter your email address to receive OTP</p>
+
+<form th:action="@{/emailverify}" method="post">
+
+   
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <button type="submit" class="send-btn">Send OTP</button>
+
+</form>
+
+
+
+
+</div>
+
+</body>
+</html>

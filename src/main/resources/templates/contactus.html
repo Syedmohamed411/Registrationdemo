@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Scope India</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/contactus.css}"> 
+</head>
+<body>
+    <div th:replace="~{common/header::headers}"></div>
+    <div th:action="@{/contact}">
+
+
+<div class="top-title">
+    <h1>SCOPE INDIA Locations & Contact Details</h1>
+</div>
+
+
+<div class="sub-section">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+    <p>
+        One of India's best Training destinations for Software, Networking,
+        DevOps and Cloud Computing courses with 18 years of Industrial experience.
+        Over 1,000 students find their dream careers every year, and we have assisted
+        more than 15,000 students so far.
+    </p>
+</div>
+
+
+<div class="contact-container">
+
+   
+    <div class="image-box">
+        <img src="https://scopeindia.org/images/contact-scope-india.webp" alt="Customer Support">
+        <div class="image-overlay">
+            <h3>SCOPE INDIA is open 365 days a year</h3>
+            <p>Call us now if you are looking for an IT job or adding more skills to your career</p>
+        </div>
+    </div>
+
+    
+    <div class="contact-card">
+        <h3>SCOPE INDIA Trivandrum, Kerala</h3>
+        <p>
+            TC 25/1403/3, Athens Plaza, SS Kovil Road,<br>
+            Thampanoor, Trivandrum, Kerala 695001
+        </p>
+
+        
+                <a href="tel:9745936073" class="contact-btn">9745936073</a>
+        <a href="mailto:info@scopeindia.org" class="contact-btn">info@scopeindia.org</a>
+        <button class="route-btn">Location Route Map</button>
+    </div>
+
+ 
+    <div class="contact-card">
+        <h3>SCOPE INDIA Technopark, Kerala</h3>
+        <p>
+            Phase 1, Main Gate, Diamond Arcade,<br>
+            Near Technopark, Trivandrum
+        </p>
+
+                <a href="tel:9745936073" class="contact-btn">9745936073</a>
+        <a href="mailto:technopark@scopeindia.org" class="contact-btn">technopark@scopeindia.org</a>
+        <button class="route-btn">Location Route Map</button>
+    </div>
+   
+   
+
+    <div class="contact-card">
+        <h3>SCOPE INDIA Kochi, Kerala</h3>
+        <p>
+            Vasanth Nagar Rd, near JLN Metro Station, Kaloor,<br>
+            Kochi, Kerala 682025
+        </p>
+
+        <a href="tel:7592939481" class="contact-btn">7592939481</a>
+        <a href="mailto:kochi@scopeindia.org" class="contact-btn">kochi@scopeindia.org</a>
+        <button class="route-btn">Location Route Map</button>
+    </div>
+
+    
+    <div class="contact-card">
+        <h3>SCOPE INDIA Nagercoil 1, Tamil Nadu</h3>
+        <p>
+            Near WCC College, Palace Rd,<br>
+            Nagercoil, Tamil Nadu 629001
+        </p>
+
+        <a href="tel:8075536185" class="contact-btn">8075536185</a>
+        <a href="mailto:ngl@scopeindia.org" class="contact-btn">ngl@scopeindia.org</a>
+        <button class="route-btn">Location Route Map</button>
+    </div>
+
+    
+    <div class="contact-card">
+        <h3>SCOPE INDIA Nagercoil 2, Tamil Nadu</h3>
+        <p>
+            Pharma Street, 5/2 Ward 28, Distillery Road,<br>
+            WCC Jn. Nagercoil
+        </p>
+         <a href="tel:8075536185" class="contact-btn">8075536185</a>
+        <a href="mailto:ngl@scopeindia.org" class="contact-btn">ngl@scopeindia.org</a>
+        <button class="route-btn">Location Route Map</button>
+    </div>
+    
+
+</div>
+
+</div>
+    </div>
+<div th:replace="common/footer :: footer"></div>
+</body>
+</html>

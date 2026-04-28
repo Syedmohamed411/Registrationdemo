@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #0f1f6b, #162a7a);
+}
+
+.login-container{
+    background:white;
+    padding:40px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.login-container h2{
+    color:#0f1f6b;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.input-group label{
+    font-weight:600;
+    color:#0f1f6b;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#ffc107;
+}
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:#ffc107;
+    border:none;
+    border-radius:8px;
+    color:#0f1f6b;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.login-btn:hover{
+    background:#e0a800;
+}
+
+.extra{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.extra a{
+    color:#0f1f6b;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.extra a:hover{
+    text-decoration:underline;
+}
+
+/* @media(max-width:400px){
+    .login-container{
+        width:90%;
+        padding:25px;
+    }
+} */
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form th:action="@{/login}" method="post">
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+                 </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+    </form>
+
+        <div class="forgetpass">
+            <p><a href="#"> Forget Password ?</a></p>
+        </div>
+
+        <div class="extra">
+            <p>Don't have an account? <a href="/register">Register</a></p>
+        </div>
+
+        <div class="firsttime">
+            <p> <a th:href="@{emailverify}">First Time Login ?</a></p>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

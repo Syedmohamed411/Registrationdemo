@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Edit Profile</title>
+  <link rel="stylesheet" th:href="@{/css/editProfile.css}">
+</head>
+<style>
+  /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Body */
+body {
+    background: #f4f7fb;
+}
+
+/* Header */
+.header {
+    background: #4a90e2;
+    color: white;
+    padding: 15px 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Layout */
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2c3e50;
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 40px;
+}
+
+/* Card */
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 450px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #4a90e2;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.save-btn {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background: #357abd;
+}
+
+.cancel-btn {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: #bdc3c7;
+    color: #2c3e50;
+}
+
+.cancel-btn:hover {
+    background: #95a5a6;
+}
+</style>
+<body>
+
+<div class="header">✏ Edit Profile</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <a th:href="@{/dashboard}"> Dashboard</a>
+    <a th:href="@{/profile}"> Profile</a>
+    <a th:href="@{/logout}"> Logout</a>
+  </div>
+
+  <div class="content">
+
+    <div class="form-card">
+      <h2>Update Your Details</h2>
+
+      <form th:action="@{/updateProfile}" method="post">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullname" th:value="${user.name}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" th:value="${user.email}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile</label>
+          <input type="text" name="mobile" th:value="${user.mobile}">
+        </div>
+
+        <div class="form-group">
+          <label>Education</label>
+          <input type="text" name="qualification" th:value="${user.qualification}">
+        </div>
+
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="city" th:value="${user.city}">
+        </div>
+
+        <div class="buttons">
+          <button type="submit" class="save-btn">Save</button>
+          <a th:href="@{/dashboard}" class="cancel-btn">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

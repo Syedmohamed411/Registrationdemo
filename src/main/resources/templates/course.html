@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <link rel="stylesheet" th:href="@{/css/course.css}">
+</head>
+<body>
+
+
+    <div th:replace="~{common/header::headers}"></div>
+    <div th:action="@{/course}">
+
+<div class="top-title">
+    <h1>COURSES AT SCOPE INDIA</h1>
+</div>
+<div class="sub-section">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+    <p>
+        One of India's best Training destinations for Software, Networking,
+        DevOps and Cloud Computing courses with 18 years of Industrial experience.
+        Over 1,000 students find their dream careers every year, and we have assisted
+        more than 15,000 students so far.
+    </p>
+</div>
+<section class="section">
+    <h2 class="title">Data Science, AI, & Data Analytics Courses</h2>
+
+    <div class="grid">
+        <div class="card">Data Science with <span>GENAI</span> Course</div>
+        <div class="card">Data Science & AI Course</div>
+        <div class="card">Data Analytics Course</div>
+        <div class="card">Microsoft Power BI Course</div>
+    </div>
+</section>
+
+
+<section class="section">
+    <h2 class="title">AI Integrated Software Courses</h2>
+
+    <div class="grid">
+        <div class="card">Java Full Stack AI Integrated Course</div>
+        <div class="card">Python Full Stack AI Integrated Course</div>
+        <div class="card">PHP Full Stack AI Integrated Course</div>
+
+        <div class="card">.Net Core Full Stack AI Integrated Course</div>
+        <div class="card">MERN Full Stack AI Integrated Course</div>
+        <div class="card">MEAN Full Stack AI Integrated Course</div>
+
+        <div class="card">Android/iOS Mobile App Course in Google Flutter AI Integrated Course</div>
+        <div class="card">Website Designing AI Integrated Course</div>
+        <div class="card">UI/UX Design AI Integrated Course</div>
+
+
+        
+    </div>
+</section>
+
+
+
+
+<section class="section">
+    <h2 class="title">Networking, Server,Cloud,& DevOps Courses</h2>
+
+    <div class="grid">
+        <div class="card">DevOps Engineer Course</div>
+         <div class="card">Cisco Certified Network associate(CCNA) Course</div>
+          <div class="card">AWS Architect Associate Course</div>
+
+           <div class="card">MS Azre Cloud Administrator Course</div>
+            <div class="card">Red Hat Certified System Administrator(RHCSA) Course</div>
+             <div class="card">Red Hat Certified Engineer (RHCE) Course</div>
+
+             <div class="card">Networking,Server,&Cloud Administration Course</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="title">Software Testing Courses</h2>
+
+    <div class="grid">
+        <div class="card">ISTQB Manual Testing Course</div>
+         <div class="card">Software Testing Advanced Course</div>
+          <div class="card">Software Automation Testing Course</div>
+
+           <div class="card">PlayWright Course</div>
+
+     </div>
+     </section> 
+     
+     
+     <section class="section">
+        <h2 class="title">Other Courses</h2>
+
+        <div class="grid">
+              <div class="card">Digital Marketing Expert</div>
+                <div class="card">Salesforce</div>
+
+
+        </div>
+
+
+     </section>
+
+</div>
+<div th:replace="common/footer :: footer"></div>
+
+</body>
+</html>

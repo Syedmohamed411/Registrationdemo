@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Career Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+
+body{
+    background: linear-gradient(135deg, #0f1f6b, #162a7a);
+    color:white;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+
+.hero{
+    padding:60px 20px;
+}
+
+.hero-flex{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+
+.left{
+    flex:1;
+}
+
+.left h1{
+    color:#ffc107;
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.left h3{
+    margin-bottom:20px;
+}
+
+.course-list{
+    display:flex;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.course-list ul{
+    list-style:none;
+}
+
+.course-list li{
+    margin-bottom:10px;
+    padding-left:25px;
+    position:relative;
+}
+
+.course-list li::before{
+    content:"✔";
+    color:#ffc107;
+    position:absolute;
+    left:0;
+}
+
+
+.right{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    border:2px solid #ffc107;
+    border-radius:15px;
+    padding:20px;
+}
+
+.card h2{
+    color:#ffc107;
+    margin-bottom:10px;
+}
+
+.card:hover{
+    background:#ffc107;
+    color:#0f1f6b;
+    transform:translateY(-5px) scale(1.02);
+}
+
+.card:hover h2{
+    color:#0f1f6b;
+}
+
+
+.placement{
+    background:#f2f2f2;
+    color:#0f1f6b;
+    text-align:center;
+    padding:60px 20px;
+    border-top:10px solid #0f1f6b;
+    border-bottom:10px solid #0f1f6b;
+}
+
+.placement h2{
+    font-size:34px;
+    margin-bottom:40px;
+}
+
+.placement-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:12px;
+    text-align:left;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.box h1{
+    color:#ffc107;
+    font-size:45px;
+}
+
+.box p{
+    font-weight:600;
+}
+
+.box:hover{
+    transform:translateY(-6px);
+}
+
+
+.mission{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.mission h2{
+    color:#ffc107;
+    font-size:34px;
+    margin-bottom:50px;
+}
+
+.mv-container{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.mv-card{
+    width:500px;
+    border:2px solid #ffc107;
+    border-radius:25px;
+    padding:35px;
+    text-align:left;
+}
+
+.icon{
+    width:65px;
+    height:65px;
+    background:#ffc107;
+    color:#162a7a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.mv-card h3{
+    margin-bottom:15px;
+}
+
+.mv-card p{
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.mv-card ul{
+    list-style:none;
+}
+
+.mv-card li{
+    padding-left:25px;
+    margin-bottom:10px;
+    position:relative;
+}
+
+.mv-card li::before{
+    content:"✔";
+    position:absolute;
+    left:0;
+    color:#ffc107;
+}
+
+.mv-card:hover{
+    background:#ffc107;
+    color:#162a7a;
+}
+
+.mv-card:hover li,
+.mv-card:hover p{
+    color:#162a7a;
+}
+
+.mv-card:hover .icon{
+    background:#162a7a;
+    color:#ffc107;
+}
+
+
+@media(max-width:900px){
+
+    .hero-flex{
+        flex-direction:column;
+    }
+
+    .right{
+        grid-template-columns:1fr;
+    }
+
+    .course-list{
+        flex-direction:column;
+    }
+
+    .mv-card{
+        width:100%;
+    }
+}
+
+
+    /* .top-title h1{
+    color:#f4c430;
+    font-size:40px;
+    font-weight:700;
+} */
+.top-title{
+font-family: Viga;
+    color: #eeaf10;
+    text-align:center;
+    font-size: 15px;
+    background: linear-gradient(60deg, #04145f 0%, rgb(4 13 55) 100%);
+    padding: 10px 15px;
+    display: block;
+    margin: -5px 0px 0px 0px;
+    font-weight: normal;
+    border-top: 1.5px solid #c7ac20;
+    border-bottom: 1.5px solid #c7ac20;
+    width: 100%;
+    justify-content: center;
+  
+
+}
+.sub-section{
+    background:#e6e6e6;
+    text-align:center;
+    padding:30px 20px;
+    width: 100%;
+}
+
+.sub-section h2{
+    color:#0b2c83;
+    margin-bottom:25px;
+}
+
+.sub-section p{
+    color:#0b2c83;
+    font-weight:500;
+}
+h1{
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+  <div th:replace="~{common/header::headers}"></div>
+
+<div class="top-title">
+    <h1>Your Career Partner</h1>
+</div>
+<div class="sub-section">
+    <h2>Center for Software, Networking, & Cloud Education</h2>
+    <p>
+        One of India's best Training destinations for Software, Networking,
+        DevOps and Cloud Computing courses with 18 years of Industrial experience.
+        Over 1,000 students find their dream careers every year, and we have assisted
+        more than 15,000 students so far.
+    </p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-flex">
+
+<div class="left">
+<h1>Dreaming about a career in IT</h1>
+
+<p class="subtitle">
+Spearheaded by working professionals, we provide quality training with 100% placement support.
+</p>
+
+<h3>We provide comprehensive courses in:</h3>
+
+<div class="course-list">
+<ul>
+<li>Software Programming</li>
+<li>Data Science & AI</li>
+<li>Data Analytics</li>
+<li>Cloud Computing</li>
+<li>Mobile App Development</li>
+</ul>
+
+<ul>
+<li>DevOps</li>
+<li>Software Testing</li>
+<li>Server Administration</li>
+<li>Networking</li>
+<li>Digital Marketing</li>
+</ul>
+</div>
+</div>
+
+<div class="right">
+<div class="card">
+<h2>Classes</h2>
+<p>Learn Anywhere, Anytime - Online & Offline</p>
+</div>
+
+<div class="card">
+<h2>Placement</h2>
+<p>100% Placement Support</p>
+</div>
+
+<div class="card">
+<h2>Training</h2>
+<p>Training by Working Professionals</p>
+</div>
+
+<div class="card">
+<h2>Internship</h2>
+<p>On Job Training with Certificate</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PLACEMENT -->
+<section class="placement">
+<h2>Placement Highlights</h2>
+
+<div class="placement-container">
+<div class="box">
+<h1>100%</h1>
+<p>Placement Assistance</p>
+</div>
+
+<div class="box">
+<h1>1000+</h1>
+<p>Students Placed Every Year</p>
+</div>
+
+<div class="box">
+<h1>500+</h1>
+<p>Partner Companies</p>
+</div>
+</div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+<h2>Our Mission & Vision</h2>
+
+<div class="mv-container">
+
+<div class="mv-card">
+<div class="icon">⚡</div>
+<h3>Our Mission</h3>
+
+<p>
+We bridge the gap between education and employment through industry-focused IT training.
+</p>
+
+<ul>
+<li>Industry-aligned curriculum</li>
+<li>Practical skill development</li>
+<li>Career-focused training</li>
+</ul>
+</div>
+
+<div class="mv-card">
+<div class="icon">👥</div>
+<h3>Our Vision</h3>
+
+<p>
+To become a leading training organization shaping the future of IT education globally.
+</p>
+
+<ul>
+<li>Global recognition</li>
+<li>Innovation leadership</li>
+<li>Technology excellence</li>
+</ul>
+</div>
+
+</div>
+</section>
+<div th:replace="common/footer :: footer"></div>
+
+</body>
+</html>
